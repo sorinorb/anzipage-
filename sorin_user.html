@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full antialiased [color-scheme:light]">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorin Keuangan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (ExtraLight, Light, Regular, Medium) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-full bg-gradient-to-br from-white via-neutral-50 to-neutral-100/90 bg-fixed text-neutral-800 font-sans font-light selection:bg-neutral-200 selection:text-neutral-900">
+
+  <!-- Kontainer Utama Seamless -->
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 min-h-screen flex flex-col">
+
+    <!-- Gerbang Lisensi Minimalis -->
+    <section id="gate" class="my-auto py-12 w-full max-w-xs mx-auto">
+      <div class="text-center mb-10">
+        <h1 class="text-2xl font-extralight tracking-[0.22em] uppercase text-neutral-900">Sorin</h1>
+      </div>
+
+      <!-- Mode Masuk -->
+      <div id="loginBox">
+        <div class="flex items-center border-b border-neutral-200 focus-within:border-neutral-800 transition-colors pb-1">
+          <input
+            id="code"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Kode lisensi"
+            placeholder="••••••••••••"
+            class="flex-1 bg-transparent py-2.5 text-sm font-light tracking-widest text-neutral-900 placeholder-neutral-300 focus:outline-none"
+          >
+          <button
+            id="gateBtn"
+            type="button"
+            aria-label="Masuk"
+            class="p-2.5 text-neutral-400 hover:text-neutral-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p id="gateErr" role="alert" class="text-xs font-light text-neutral-500 mt-3 text-center min-h-[1rem]"></p>
+
+      <!-- Mode Aktivasi Kode Baru -->
+      <div id="regBox" class="hidden mt-2 space-y-5">
+        <div class="flex items-center gap-4">
+          <label for="regPhoto" class="cursor-pointer shrink-0" title="Pilih foto">
+            <div id="regPreview" class="w-14 h-14 rounded-full border border-dashed border-neutral-300 bg-gradient-to-b from-white to-neutral-100/80 flex items-center justify-center text-neutral-400 text-xs overflow-hidden">Foto</div>
+          </label>
+          <input id="regPhoto" type="file" accept="image/*" class="sr-only">
+          <input
+            id="regName"
+            type="text"
+            maxlength="60"
+            autocomplete="off"
+            aria-label="Nama"
+            placeholder="Nama"
+            class="flex-1 w-full bg-transparent border-b border-neutral-200 focus:border-neutral-800 py-2.5 text-sm font-light text-neutral-900 placeholder-neutral-400 focus:outline-none transition-colors"
+          >
+        </div>
+        <input
+          id="regCode"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Kode lisensi"
+          placeholder="Kode lisensi"
+          class="w-full bg-transparent border-b border-neutral-200 focus:border-neutral-800 py-2.5 text-sm font-light text-neutral-900 placeholder-neutral-400 focus:outline-none transition-colors"
+        >
+        <button
+          id="regBtn"
+          type="button"
+          class="w-full rounded-full border border-neutral-200/90 bg-gradient-to-b from-white to-neutral-100/90 hover:from-neutral-50 hover:to-neutral-200/70 py-2.5 text-sm font-light text-neutral-800 shadow-[0_1px_6px_rgba(0,0,0,0.03)] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          Aktifkan
+        </button>
+      </div>
+
+      <!-- Tombol Beralih Mode -->
+      <div class="mt-6 text-center">
+        <button id="toRegister" type="button" class="text-xs font-light text-neutral-400 hover:text-neutral-900 transition-colors">Aktifkan kode baru</button>
+        <button id="toLogin" type="button" class="hidden text-xs font-light text-neutral-400 hover:text-neutral-900 transition-colors">Sudah aktif? Masuk</button>
+      </div>
+    </section>
+
+    <!-- Aplikasi Utama Seamless -->
+    <section id="app" class="hidden flex-1 flex flex-col">
+
+      <!-- Bar Atas Ultra-Tipis -->
+      <header id="banner" class="sticky top-0 z-10 py-4 bg-gradient-to-b from-white/95 via-white/80 to-transparent backdrop-blur-md flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="avatar" class="w-6 h-6 rounded-full bg-gradient-to-b from-white to-neutral-100 text-neutral-600 border border-neutral-200/80 flex items-center justify-center font-light text-xs shrink-0"></div>
+          <span id="lic" class="text-xs font-light tracking-wide text-neutral-500 truncate"></span>
+          <svg class="w-3.5 h-3.5 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" role="img" aria-label="Terverifikasi">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <button
+          id="logoutBtn"
+          type="button"
+          aria-label="Keluar"
+          title="Keluar"
+          class="p-2 -mr-2 text-neutral-300 hover:text-neutral-700 transition-colors rounded-full shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Area Percakapan Tanpa Sekat -->
+      <main id="chat" aria-live="polite" class="flex-1 flex flex-col gap-6 pt-4 pb-8">
+        <div id="empty" class="my-auto flex flex-wrap justify-center gap-2 py-12">
+          <button
+            type="button"
+            class="chip text-xs font-light text-neutral-500 hover:text-neutral-900 bg-gradient-to-b from-white to-neutral-50/90 hover:to-neutral-100 border border-neutral-200/80 hover:border-neutral-300 rounded-full px-4 py-2 shadow-[0_1px_4px_rgba(0,0,0,0.02)] transition-all"
+            data-q="Gaji saya Rp6 juta per bulan tapi selalu habis sebelum akhir bulan. Cicilan Rp1,5 juta, kos Rp1 juta. Dari mana saya harus mulai membenahi?"
+          >
+            Gaji selalu habis
+          </button>
+          <button
+            type="button"
+            class="chip text-xs font-light text-neutral-500 hover:text-neutral-900 bg-gradient-to-b from-white to-neutral-50/90 hover:to-neutral-100 border border-neutral-200/80 hover:border-neutral-300 rounded-full px-4 py-2 shadow-[0_1px_4px_rgba(0,0,0,0.02)] transition-all"
+            data-q="Saya punya utang kartu kredit Rp18 juta dan paylater Rp4 juta. Penghasilan Rp8 juta per bulan. Mana yang dilunasi dulu dan bagaimana caranya?"
+          >
+            Utang menumpuk
+          </button>
+          <button
+            type="button"
+            class="chip text-xs font-light text-neutral-500 hover:text-neutral-900 bg-gradient-to-b from-white to-neutral-50/90 hover:to-neutral-100 border border-neutral-200/80 hover:border-neutral-300 rounded-full px-4 py-2 shadow-[0_1px_4px_rgba(0,0,0,0.02)] transition-all"
+            data-q="Saya belum punya dana darurat dan ingin mulai menabung. Penghasilan Rp5 juta per bulan, tanpa tanggungan. Berapa target dan langkahnya?"
+          >
+            Dana darurat
+          </button>
+        </div>
+      </main>
+
+      <p id="svc" class="text-center text-[11px] font-light text-neutral-400 min-h-[1rem] pb-1"></p>
+      <!-- Input Chat Seamless -->
+      <footer class="sticky bottom-0 z-10 pb-5 pt-3 bg-gradient-to-t from-neutral-100/95 via-neutral-50/90 to-transparent">
+        <div class="flex items-end gap-2 bg-gradient-to-b from-white to-neutral-50/95 border border-neutral-200/80 focus-within:border-neutral-300 rounded-3xl px-4 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-colors">
+          <textarea
+            id="q"
+            rows="1"
+            aria-label="Pesan"
+            placeholder="…"
+            class="flex-1 bg-transparent py-1.5 text-sm sm:text-[15px] font-light text-neutral-900 placeholder-neutral-300 focus:outline-none resize-none max-h-40 leading-relaxed"
+          ></textarea>
+          <button
+            id="send"
+            type="button"
+            aria-label="Kirim"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+
+    </section>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    /* ===== Konfigurasi Supabase & Gemini ===== */
+    const SUPABASE_URL = "https://miuxscbxuaqxuvueviiq.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1pdXhzY2J4dWFxeHV2dWV2aWlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MDg2NzAsImV4cCI6MjExMTQ4NDY3MH0.Ty3wqJkHnDV_iDe_Xfs06vSxx9AcMMupNLvNz5NHD48";
+
+    /* ===== Inisialisasi State & Utilitas ===== */
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const $ = (id) => document.getElementById(id);
+    const history = [];
+    let licenseHash = null;
+
+    // Penyimpanan aman agar tidak error di lingkungan iframe/sandbox ketat
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+      del(k) { try { localStorage.removeItem(k); } catch {} }
+    };
+
+    /* ===== Manajemen Lisensi ===== */
+    async function checkLicense(hash) {
+      const { data, error } = await supabase.rpc("get_license", { p_hash: hash });
+      if (error) throw error;
+      const lic = data && data[0];
+      return lic && lic.verified ? lic : null;
+    }
+
+    function showBanner(lic) {
+      const existingAvatar = $("avatar");
+      const initial = (lic.name || "?").trim().charAt(0).toUpperCase();
+
+      const createFallbackAvatar = () => {
+        const div = document.createElement("div");
+        div.id = "avatar";
+        div.className = "w-6 h-6 rounded-full bg-gradient-to-b from-white to-neutral-100 text-neutral-600 border border-neutral-200/80 flex items-center justify-center font-light text-xs shrink-0";
+        div.textContent = initial;
+        return div;
+      };
+
+      if (lic.photo_url && /^(https:\/\/|data:image\/jpeg;base64,)/.test(lic.photo_url)) {
+        const img = document.createElement("img");
+        img.id = "avatar";
+        img.alt = lic.name || "";
+        img.src = lic.photo_url;
+        img.className = "w-6 h-6 rounded-full object-cover shrink-0 border border-neutral-200/80";
+        img.onerror = () => {
+          img.replaceWith(createFallbackAvatar());
+        };
+        existingAvatar.replaceWith(img);
+      } else {
+        existingAvatar.replaceWith(createFallbackAvatar());
+      }
+
+      $("lic").textContent = lic.name || "";
+    }
+
+    async function unlock(hash) {
+      $("gateErr").textContent = "";
+      $("gateBtn").disabled = true;
+      try {
+        const lic = await checkLicense(hash);
+        if (!lic) {
+          $("gateErr").textContent = "Kode tidak valid.";
+          store.del("sorin_lic");
+          return false;
+        }
+        licenseHash = hash;
+        store.set("sorin_lic", hash);
+        showBanner(lic);
+        $("gate").classList.add("hidden");
+        $("app").classList.remove("hidden");
+        refreshSvc();
+        return true;
+      } catch (e) {
+        $("gateErr").textContent = "Koneksi gagal.";
+        return false;
+      } finally {
+        $("gateBtn").disabled = false;
+      }
+    }
+
+    $("gateBtn").onclick = () => {
+      const v = $("code").value.trim();
+      if (!v) return;
+      unlock(v);
+    };
+
+    $("code").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("gateBtn").click();
+    });
+
+    $("logoutBtn").onclick = () => {
+      store.del("sorin_lic");
+      licenseHash = null;
+      $("code").value = "";
+      $("gateErr").textContent = "";
+      $("app").classList.add("hidden");
+      $("gate").classList.remove("hidden");
+      setMode(false);
+    };
+
+    /* ===== Aktivasi Kode: Nama + Foto ===== */
+    let regPhotoData = null;
+
+    function setMode(register) {
+      $("loginBox").classList.toggle("hidden", register);
+      $("regBox").classList.toggle("hidden", !register);
+      $("toRegister").classList.toggle("hidden", register);
+      $("toLogin").classList.toggle("hidden", !register);
+      $("gateErr").textContent = "";
+    }
+
+    $("toRegister").onclick = () => setMode(true);
+    $("toLogin").onclick = () => setMode(false);
+
+    // Potong persegi dan kecilkan ke 160x160 agar ringan disimpan di database
+    function toAvatar(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const S = 160;
+          const m = Math.min(img.width, img.height);
+          const c = document.createElement("canvas");
+          c.width = c.height = S;
+          c.getContext("2d").drawImage(
+            img,
+            (img.width - m) / 2,
+            (img.height - m) / 2,
+            m,
+            m,
+            0,
+            0,
+            S,
+            S
+          );
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL("image/jpeg", 0.8));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("bad image"));
+        };
+        img.src = url;
+      });
+    }
+
+    $("regPhoto").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        regPhotoData = await toAvatar(f);
+        const box = $("regPreview");
+        box.textContent = "";
+        const im = document.createElement("img");
+        im.src = regPhotoData;
+        im.alt = "";
+        im.className = "w-full h-full object-cover";
+        box.appendChild(im);
+        $("gateErr").textContent = "";
+      } catch {
+        regPhotoData = null;
+        $("gateErr").textContent = "Foto tidak bisa dibaca. Pilih file gambar lain.";
+      }
+    });
+
+    $("regBtn").onclick = async () => {
+      const code = $("regCode").value.trim();
+      const name = $("regName").value.trim();
+      if (!code || !name) {
+        $("gateErr").textContent = "Isi nama dan kode lisensi.";
+        return;
+      }
+      $("gateErr").textContent = "";
+      $("regBtn").disabled = true;
+      try {
+        const { data, error } = await supabase.rpc("activate_license", {
+          p_hash: code,
+          p_name: name,
+          p_photo: regPhotoData
+        });
+        if (error) throw error;
+        if (!data) {
+          $("gateErr").textContent = "Kode tidak bisa diaktifkan. Periksa kodenya, atau kode ini sudah pernah diaktifkan.";
+          return;
+        }
+        await unlock(code);
+      } catch {
+        $("gateErr").textContent = "Koneksi gagal.";
+      } finally {
+        $("regBtn").disabled = false;
+      }
+    };
+
+    // Cek lisensi tersimpan saat halaman dimuat
+    const saved = store.get("sorin_lic");
+    if (saved) unlock(saved);
+
+    /* ===== Render Markdown Sederhana & Aman ===== */
+    function esc(s) {
+      return s.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function inline(s) {
+      return esc(s)
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-medium text-neutral-900">$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em class="italic">$1</em>');
+    }
+
+    function render(md) {
+      const out = [];
+      let list = null;
+      const close = () => {
+        if (list) {
+          out.push(`</${list}>`);
+          list = null;
+        }
+      };
+
+      for (const raw of md.split("\n")) {
+        const line = raw.trimEnd();
+        let m;
+        if ((m = line.match(/^#{1,4}\s+(.*)/))) {
+          close();
+          out.push(`<h3 class="text-sm font-medium tracking-wide text-neutral-900 mt-5 mb-1.5 first:mt-0">${inline(m[1])}</h3>`);
+        } else if ((m = line.match(/^\s*[-*]\s+(.*)/))) {
+          if (list !== "ul") {
+            close();
+            out.push('<ul class="list-disc pl-4 my-2 space-y-1.5 marker:text-neutral-300">');
+            list = "ul";
+          }
+          out.push(`<li>${inline(m[1])}</li>`);
+        } else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) {
+          if (list !== "ol") {
+            close();
+            out.push('<ol class="list-decimal pl-4 my-2 space-y-1.5 marker:text-neutral-400">');
+            list = "ol";
+          }
+          out.push(`<li>${inline(m[1])}</li>`);
+        } else if (!line.trim()) {
+          close();
+        } else {
+          close();
+          out.push(`<p class="my-2.5 first:mt-0 last:mb-0 leading-7">${inline(line)}</p>`);
+        }
+      }
+      close();
+      return out.join("");
+    }
+
+    /* ===== Antarmuka Chat ===== */
+    function addMsg(role, content, isHtml) {
+      const emptyEl = $("empty");
+      if (emptyEl) emptyEl.remove();
+
+      const wrapper = document.createElement("div");
+      wrapper.className = role === "user"
+        ? "self-end max-w-[85%] sm:max-w-[76%] bg-gradient-to-br from-white via-neutral-100/90 to-neutral-200/60 border border-neutral-200/70 text-neutral-800 rounded-3xl rounded-br-md px-4 py-2.5 text-sm sm:text-[15px] font-light leading-relaxed break-words whitespace-pre-wrap shadow-[0_1px_6px_rgba(0,0,0,0.02)]"
+        : "self-start w-full text-neutral-700 py-1 text-sm sm:text-[15px] font-light leading-relaxed break-words";
+
+      if (isHtml) {
+        wrapper.innerHTML = content;
+      } else {
+        wrapper.textContent = content;
+      }
+
+      $("chat").appendChild(wrapper);
+      wrapper.scrollIntoView({ block: "end", behavior: "smooth" });
+      return wrapper;
+    }
+
+    
+    /* ===== Antrean job via Supabase (tanpa Gemini di halaman ini) ===== */
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let workerUp = true;
+
+    async function refreshSvc() {
+      if (!licenseHash) return;
+      try {
+        const { data, error } = await supabase.rpc("worker_online");
+        if (error) throw error;
+        workerUp = !!data;
+        $("svc").textContent = workerUp ? "" : "Layanan sedang dijeda. Pertanyaanmu tetap masuk antrean.";
+      } catch { /* abaikan, coba lagi di putaran berikutnya */ }
+    }
+    setInterval(refreshSvc, 8000);
+
+// Render daftar sumber web secara minimalis bila penelusuran digunakan
+    function renderSources(sources) {
+      if (!sources || !sources.length) return "";
+      const items = sources
+        .map((s) => `<a href="${esc(s.uri)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-light text-neutral-500 hover:text-neutral-900 bg-gradient-to-b from-white to-neutral-50 border border-neutral-200/80 hover:border-neutral-300 rounded-full px-2.5 py-0.5 transition-colors max-w-[220px] truncate">${esc(s.title)}</a>`)
+        .join("");
+      return `<div class="mt-3 pt-2.5 border-t border-neutral-200/60 flex flex-wrap gap-1.5">${items}</div>`;
+    }
+
+    
+    const setNote = (box, s) => { const n = box.querySelector("[data-note]"); if (n) n.textContent = s; };
+
+    async function waitForJob(id, box) {
+      const t0 = Date.now();
+      while (Date.now() - t0 < 6 * 60 * 1000) {
+        const { data, error } = await supabase.rpc("get_job", { p_hash: licenseHash, p_id: id });
+        const j = !error && data && data[0];
+        if (j) {
+          if (j.o_status === "done") return j;
+          if (j.o_status === "failed") throw new Error(j.o_error || "Gagal memproses.");
+          setNote(box, j.o_status === "processing" ? "Sedang menyusun jawaban…"
+            : !workerUp ? "Menunggu layanan aktif kembali…"
+            : j.o_queue > 0 ? "Antrean ke-" + (j.o_queue + 1) + "…" : "Menunggu giliran…");
+        }
+        await sleep(2500);
+      }
+      throw new Error("Terlalu lama menunggu. Coba lagi nanti.");
+    }
+
+    function friendly(e) {
+      const m = (e && e.message) || "";
+      if (m.includes("too_many_active")) return "Masih ada pertanyaan yang diproses. Tunggu sampai selesai.";
+      if (m.includes("rate_limited")) return "Terlalu banyak pertanyaan dalam satu jam. Coba lagi nanti.";
+      if (m.includes("license_invalid")) return "Lisensi tidak lagi aktif.";
+      if (m.includes("bad_prompt")) return "Pertanyaan kosong atau lebih dari 4.000 karakter.";
+      return m && !/fetch|network|rpc|postgrest/i.test(m) ? m : "Koneksi gagal. Coba lagi.";
+    }
+
+    function download(md) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+      a.download = "sorin-" + new Date().toISOString().slice(0, 10) + ".md";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    async function send() {
+      const text = $("q").value.trim();
+      if (!text || $("send").disabled) return;
+      $("send").disabled = true;
+
+      try {
+        if (!(await checkLicense(licenseHash))) {
+          store.del("sorin_lic");
+          $("app").classList.add("hidden");
+          $("gate").classList.remove("hidden");
+          $("gateErr").textContent = "Lisensi tidak lagi aktif.";
+          $("send").disabled = false;
+          return;
+        }
+      } catch { /* jaringan lisensi gagal sementara: lanjutkan */ }
+
+      $("q").value = "";
+      $("q").style.height = "auto";
+      addMsg("user", text, false);
+      const ctx = history.slice(-6).map((m) => ({ role: m.role, text: m.text.slice(0, 3000) }));
+      history.push({ role: "user", text });
+
+      const box = addMsg("model", `
+        <div class="flex items-center gap-1.5 py-2" aria-label="Memuat">
+          <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse [animation-delay:150ms]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse [animation-delay:300ms]"></span>
+          <span data-note class="ml-2 text-xs font-light text-neutral-400"></span>
+        </div>`, true);
+
+      try {
+        const { data: id, error } = await supabase.rpc("submit_job", { p_hash: licenseHash, p_prompt: text, p_history: ctx });
+        if (error) throw error;
+        refreshSvc();
+        const j = await waitForJob(id, box);
+        history.push({ role: "model", text: j.o_result });
+        box.innerHTML = render(j.o_result) + renderSources(j.o_sources) +
+          '<button type="button" data-dl class="mt-3 text-[11px] font-light text-neutral-400 hover:text-neutral-900 transition-colors">Unduh jawaban</button>';
+        box.querySelector("[data-dl]").onclick = () => download(j.o_result);
+      } catch (e) {
+        history.pop();
+        box.innerHTML = `<p class="text-neutral-500 text-xs font-light">${esc(friendly(e))}</p>`;
+      } finally {
+        $("send").disabled = false;
+        $("q").focus();
+      }
+    }
+
+// Auto-resize textarea agar tetap seamless
+    const resizeInput = () => {
+      const el = $("q");
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 160) + "px";
+    };
+
+    $("q").addEventListener("input", resizeInput);
+    $("send").onclick = send;
+    $("q").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send();
+      }
+    });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.onclick = () => {
+        $("q").value = btn.dataset.q;
+        resizeInput();
+        $("q").focus();
+      };
+    });
+  </script>
+</body>
+</html>
